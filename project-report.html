@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Placement Management Cell - Project Report</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  :root { --navy:#102a43; --blue:#1d70b8; --gold:#f3b541; --ink:#213547; --muted:#66788a; --line:#dbe5ec; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); font-family:Arial, sans-serif; line-height:1.45; }
+  h1,h2,h3 { color:var(--navy); margin:0 0 8px; }
+  h1 { font-size:32px; line-height:1.1; }
+  h2 { font-size:21px; border-bottom:2px solid var(--gold); padding-bottom:5px; }
+  h3 { font-size:15px; color:var(--blue); }
+  p { margin:6px 0 10px; }
+  .cover { min-height:250mm; display:flex; flex-direction:column; justify-content:center; padding:18mm; border:8px solid var(--navy); background:linear-gradient(135deg,#f8fafc,#eaf4fb); }
+  .mark { width:58px; height:58px; display:grid; place-items:center; background:var(--blue); color:white; font-size:25px; font-weight:bold; border-radius:12px; box-shadow:6px 6px 0 var(--gold); margin-bottom:28px; }
+  .kicker { color:var(--blue); font-size:12px; font-weight:bold; letter-spacing:2px; text-transform:uppercase; }
+  .subtitle { font-size:18px; color:var(--muted); max-width:530px; }
+  .meta { margin-top:42px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); }
+  .page { page-break-before:always; }
+  .section-intro { color:var(--muted); }
+  .feature-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:15px 0; }
+  .feature { border:1px solid var(--line); padding:13px; border-left:4px solid var(--blue); background:#fbfdff; }
+  .code-page { page-break-before:always; }
+  .code-title { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .file { color:var(--muted); font-size:11px; }
+  pre { white-space:pre-wrap; word-break:break-word; background:#102a43; color:#eaf4fb; padding:14px; border-radius:6px; font:10px/1.45 Consolas,monospace; overflow:hidden; }
+  .caption { color:var(--muted); font-size:11px; }
+  .shot { page-break-before:always; }
+  .shot img { width:100%; max-height:225mm; object-fit:contain; border:1px solid var(--line); }
+  .shot-label { margin-top:8px; color:var(--muted); font-size:11px; }
+  .footer { margin-top:20px; padding-top:8px; border-top:1px solid var(--line); color:var(--muted); font-size:10px; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="mark">PC</div>
+  <div class="kicker">Final year project / web application</div>
+  <h1>Placement Management Cell</h1>
+  <p class="subtitle">A full-stack placement platform connecting students, companies, and administrators through registration, job drives, applications, and selection workflows.</p>
+  <div class="feature-grid">
+    <div class="feature"><h3>Student portal</h3><p>Registration, secure login, profile, job discovery, and application tracking.</p></div>
+    <div class="feature"><h3>Company portal</h3><p>Company registration, approval workflow, placement drive management, and applicant review.</p></div>
+    <div class="feature"><h3>Admin controls</h3><p>Approval of companies and management of application status.</p></div>
+    <div class="feature"><h3>Database-backed</h3><p>PHP sessions, MySQL persistence, password hashing, and role-based access.</p></div>
+  </div>
+  <div class="meta"><strong>Technology stack:</strong> HTML5, CSS3, JavaScript, PHP, MySQL, PDO, XAMPP<br><strong>Prepared:</strong> 24 September 2026</div>
+</section>
+
+<section class="page">
+  <h2>Project Overview</h2>
+  <p class="section-intro">This project digitizes the placement workflow for a college placement cell. It provides separate experiences for students, companies, and administrators while keeping applications connected to one central database.</p>
+  <div class="feature-grid">
+    <div class="feature"><h3>Authentication</h3><p>Students, companies, and admins have separate role-aware login sessions.</p></div>
+    <div class="feature"><h3>Placement drives</h3><p>Open jobs contain company, role, salary, location, eligibility, skills, and deadlines.</p></div>
+    <div class="feature"><h3>Application tracking</h3><p>Each student sees submitted jobs and current application status in one place.</p></div>
+    <div class="feature"><h3>Workflow automation</h3><p>Duplicate applications are prevented and status changes can trigger selection notifications.</p></div>
+  </div>
+  <h2>System Flow</h2>
+  <p><strong>Student:</strong> Register → Login → View drives → Apply → Track application → Receive status update.</p>
+  <p><strong>Company:</strong> Register → Admin approval → Publish drives → Review applicants → Update status.</p>
+  <p><strong>Admin:</strong> Login → Approve companies → Monitor drives and applications.</p>
+  <div class="footer">Placement Management Cell | Project documentation</div>
+</section>
+
+<section class="code-page">
+  <div class="code-title"><h2>Code Highlight 1: Automatic Database Bootstrap</h2><span class="file">db.php</span></div>
+  <p class="caption">The backend can create the application database on first request, reducing setup friction during demonstration.</p>
+  <pre>function db(): PDO
+{
+    static $pdo;
+    if ($pdo instanceof PDO) {
+        return $pdo;
+    }
+
+    $server = new PDO(
+        'mysql:host=' . DB_HOST . ';charset=utf8mb4',
+        DB_USER,
+        DB_PASS,
+        $options
+    );
+
+    $server-&gt;exec(
+        'CREATE DATABASE IF NOT EXISTS `' . DB_NAME . '`'
+    );
+
+    $pdo = new PDO(
+        'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4',
+        DB_USER,
+        DB_PASS,
+        $options
+    );
+
+    initializeDatabase($pdo);
+    return $pdo;
+}</pre>
+  <p><strong>Why it earns marks:</strong> demonstrates database design, PDO usage, reusable connection handling, and practical deployment thinking.</p>
+</section>
+
+<section class="code-page">
+  <div class="code-title"><h2>Code Highlight 2: Secure Student Registration</h2><span class="file">api.php</span></div>
+  <p class="caption">Registration validates input, hashes the password, stores the student, and starts a role-specific session.</p>
+  <pre>if ($action === 'register') {
+    $name = clean($data['name'] ?? '');
+    $email = strtolower(clean($data['email'] ?? ''));
+    $password = (string) ($data['password'] ?? '');
+
+    if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)
+        || strlen($password) &lt; 6) {
+        respond(['ok' =&gt; false, 'message' =&gt; 'Invalid registration data.'], 422);
+    }
+
+    $stmt = $pdo-&gt;prepare(
+        'INSERT INTO students (name, email, password_hash)
+         VALUES (?, ?, ?)'
+    );
+    $stmt-&gt;execute([
+        $name,
+        $email,
+        password_hash($password, PASSWORD_DEFAULT)
+    ]);
+
+    $_SESSION = [
+        'role' =&gt; 'student',
+        'student_id' =&gt; (int) $pdo-&gt;lastInsertId()
+    ];
+}</pre>
+  <p><strong>Why it earns marks:</strong> shows validation, prepared statements, password hashing, and session authentication.</p>
+</section>
+
+<section class="code-page">
+  <div class="code-title"><h2>Code Highlight 3: Role-Based Access Control</h2><span class="file">api.php</span></div>
+  <p class="caption">Protected actions verify the current session role before allowing access.</p>
+  <pre>function requireStudent(): int
+{
+    if (($_SESSION['role'] ?? 'student') !== 'student'
+        || empty($_SESSION['student_id'])) {
+        respond([
+            'ok' =&gt; false,
+            'message' =&gt; 'Please log in first.'
+        ], 401);
+    }
+
+    return (int) $_SESSION['student_id'];
+}
+
+function requireCompany(): int
+{
+    if (($_SESSION['role'] ?? '') !== 'company'
+        || empty($_SESSION['company_id'])) {
+        respond([
+            'ok' =&gt; false,
+            'message' =&gt; 'Approved company access required.'
+        ], 401);
+    }
+
+    return (int) $_SESSION['company_id'];
+}</pre>
+  <p><strong>Why it earns marks:</strong> demonstrates multi-user architecture and prevents students, companies, and admins from crossing permission boundaries.</p>
+</section>
+
+<section class="code-page">
+  <div class="code-title"><h2>Code Highlight 4: Application Persistence</h2><span class="file">api.php</span></div>
+  <p class="caption">Applications are linked to both the student and job, with a unique constraint preventing duplicate submissions.</p>
+  <pre>if ($action === 'apply') {
+    $studentId = requireStudent();
+    $jobId = clean($data['jobId'] ?? '');
+
+    $existing = $pdo-&gt;prepare(
+        'SELECT id FROM applications
+         WHERE student_id = ? AND job_id = ?'
+    );
+    $existing-&gt;execute([$studentId, $jobId]);
+
+    if ($existing-&gt;fetch()) {
+        respond([
+            'ok' =&gt; false,
+            'message' =&gt; 'You have already applied to this job.'
+        ], 409);
+    }
+
+    $stmt = $pdo-&gt;prepare(
+        'INSERT INTO applications (student_id, job_id)
+         SELECT ?, id FROM jobs
+         WHERE id = ? AND status = "open"'
+    );
+    $stmt-&gt;execute([$studentId, $jobId]);
+}</pre>
+  <p><strong>Why it earns marks:</strong> shows relational database design, duplicate prevention, validation, and a complete business rule.</p>
+</section>
+
+<section class="code-page">
+  <div class="code-title"><h2>Code Highlight 5: Dynamic Placement Drives</h2><span class="file">js/script.js</span></div>
+  <p class="caption">The frontend creates placement cards from shared company metadata and attaches the same Apply workflow to every drive.</p>
+  <pre>function renderAdditionalPlacementDrives() {
+  const list = document.querySelector('.drive-list');
+  if (!list) return;
+
+  placementCompanies.forEach(([key, icon]) =&gt; {
+    const details = companyData[key];
+    const card = document.createElement('article');
+    card.className = 'drive-card';
+    card.innerHTML = `
+      &lt;h3&gt;${icon} ${details.name}&lt;/h3&gt;
+      &lt;p&gt;${details.role}&lt;/p&gt;
+      &lt;button class="btn small" data-apply
+        data-company="${details.company}"
+        data-job-id="${details.id}"&gt;
+        Apply Now
+      &lt;/button&gt;`;
+    list.appendChild(card);
+  });
+}
+
+renderAdditionalPlacementDrives();</pre>
+  <p><strong>Why it earns marks:</strong> demonstrates reusable frontend logic, dynamic DOM generation, metadata-driven design, and scalable expansion.</p>
+</section>
+
+<section class="shot"><h2>Screenshot 1: Landing Page</h2><img src="report-home.png" alt="Placement Management Cell landing page"><p class="shot-label">The landing page introduces the placement cell and directs users to active drives.</p></section>
+<section class="shot"><h2>Screenshot 2: Student Registration</h2><img src="report-registration.png" alt="Student registration page"><p class="shot-label">Students create an account before accessing protected placement features.</p></section>
+<section class="shot"><h2>Screenshot 3: Company Directory</h2><img src="report-companies.png" alt="Company directory page"><p class="shot-label">The company directory groups the placement partners and links to their drives.</p></section>
+<section class="shot"><h2>Screenshot 4: Placement Drives</h2><img src="report-placements.png" alt="Placement drives page"><p class="shot-label">Students can review roles, dates, eligibility, and apply to available drives.</p></section>
+<section class="shot"><h2>Screenshot 5: Dashboard</h2><img src="report-dashboard.png" alt="Student dashboard"><p class="shot-label">The dashboard summarizes applications and stores the student profile.</p></section>
+<section class="shot"><h2>Screenshot 6: Applied Jobs</h2><img src="report-applications.png" alt="Applied jobs page"><p class="shot-label">The application table confirms the selected company, role, date, and Applied status.</p><div class="footer">End of report</div></section>
+</body>
+</html>

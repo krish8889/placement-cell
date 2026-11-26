@@ -1,0 +1,150 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard | Placement Management Cell</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="logo-mark">PC</span>
+        <span>Placement Cell<small>Pillai Clg of Engineering</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="placements.html">Available Jobs</a>
+        <a href="applications.html">Applied Jobs</a>
+        <a href="results.html">Results</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html" data-sign-out>Sign out</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker">Student dashboard</p>
+        <h1>Welcome, Student</h1>
+        <p class="dashboard-summary" data-applications-count>Applications: 0</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="dashboard-grid">
+          <a class="dashboard-card" href="#profile">
+            <div class="icon">👤</div>
+            <h3>My Profile</h3>
+          </a>
+          <a class="dashboard-card" href="placements.html">
+            <div class="icon">💼</div>
+            <h3>Available Jobs</h3>
+          </a>
+          <a class="dashboard-card" href="applications.html">
+            <div class="icon">📄</div>
+            <h3>Applied Jobs</h3>
+          </a>
+          <a class="dashboard-card" href="#interviews">
+            <div class="icon">📞</div>
+            <h3>Interview</h3>
+          </a>
+          <a class="dashboard-card" href="results.html">
+            <div class="icon">🏆</div>
+            <h3>Placement Status</h3>
+          </a>
+          <a class="dashboard-card" href="#notifications">
+            <div class="icon">🔔</div>
+            <h3>Notifications</h3>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container dashboard-layout">
+        <div class="info-card" id="interviews">
+          <div class="section-header">
+            <p>Interview status</p>
+            <h2>Next steps</h2>
+          </div>
+          <div class="notification-list">
+            <a class="notification-item" href="placements.html">
+              <strong>📞 Interview schedule</strong>
+              <span>Shortlisted students will receive their interview timings from the placement cell.</span>
+            </a>
+            <a class="notification-item" href="results.html">
+              <strong>📌 Status updates</strong>
+              <span>Track your current selection stage and placement result updates.</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="info-card" id="notifications">
+          <div class="section-header">
+            <p>Notifications</p>
+            <h2>Latest updates</h2>
+          </div>
+          <div class="notification-list">
+            <a class="notification-item" href="placements.html">
+              <strong>🎯 New drive open</strong>
+              <span>TCS recruitment drive is now active for eligible students.</span>
+            </a>
+            <a class="notification-item" href="applications.html">
+              <strong>✅ Application update</strong>
+              <span>Your submitted TCS application is under review by the placement team.</span>
+            </a>
+            <a class="notification-item" href="results.html">
+              <strong>📍 Interview note</strong>
+              <span>After 4-5 days, you will be called for an interview.</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="form-card" id="profile">
+          <div class="section-header">
+            <p>Student profile</p>
+            <h2>My details</h2>
+          </div>
+
+          <form data-profile-form>
+            <div class="form-grid">
+              <label>
+                <span>Full name</span>
+                <input id="student-name" type="text" placeholder="Enter your full name">
+              </label>
+              <label>
+                <span>Email</span>
+                <input id="student-email" type="email" placeholder="you@college.edu">
+              </label>
+              <label>
+                <span>Phone</span>
+                <input id="student-phone" type="tel" placeholder="+91 98765 43210">
+              </label>
+              <label>
+                <span>Branch</span>
+                <input id="student-branch" type="text" placeholder="Computer Science">
+              </label>
+              <label class="full-width">
+                <span>Skills</span>
+                <input id="student-skills" type="text" placeholder="Example: Java, SQL, Web Development">
+              </label>
+              <label class="full-width">
+                <span>About me</span>
+                <textarea id="student-summary" rows="4" placeholder="Tell employers a little about yourself"></textarea>
+              </label>
+            </div>
+            <button type="submit">Save profile</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

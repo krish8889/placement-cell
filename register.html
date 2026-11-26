@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Register | Placement Management Cell</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html"><span class="logo-mark">PC</span><span>Placement Cell<small>Pillai Clg of Engineering</small></span></a>
+        <nav class="nav-links"><a href="index.html">Back to home</a></nav>
+      </div>
+    </header>
+
+    <main class="auth-wrap">
+      <form class="auth-card" data-register-form>
+        <div class="auth-header">
+          <p class="kicker">Student portal</p>
+          <h1>Create your account.</h1>
+          <p class="subtext">Register once to manage your profile and placement applications.</p>
+        </div>
+        <div class="field"><label for="register-name">Full name</label><input id="register-name" type="text" placeholder="Your full name" required></div>
+        <div class="field"><label for="register-email">Email</label><input id="register-email" type="email" placeholder="you@college.edu" required></div>
+        <div class="field"><label for="register-password">Password</label><input id="register-password" type="password" minlength="6" placeholder="At least 6 characters" required></div>
+        <div class="field"><label for="register-phone">Phone</label><input id="register-phone" type="tel" placeholder="+91 98765 43210"></div>
+        <div class="field"><label for="register-branch">Branch</label><input id="register-branch" type="text" placeholder="Computer Science"></div>
+        <button class="btn full" type="submit">Create account →</button>
+        <p class="auth-foot">Already registered? <a href="login.html">Log in</a></p>
+        <p class="auth-foot"><a href="company.html">Register as a company</a></p>
+      </form>
+    </main>
+    <script src="js/script.js"></script>
+  </body>
+</html>

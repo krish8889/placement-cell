@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Admin Login | Placement Management Cell</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body data-admin-auth-page>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html"><span class="logo-mark">PC</span><span>Placement Cell<small>Administrator access</small></span></a>
+        <nav class="nav-links"><a href="index.html">Back to home</a></nav>
+      </div>
+    </header>
+
+    <main class="auth-wrap">
+      <form class="auth-card" data-admin-login>
+        <div class="auth-header">
+          <p class="kicker">Administrator portal</p>
+          <h1>Welcome back.</h1>
+          <p class="subtext">Sign in to manage companies, drives, students, and applications.</p>
+        </div>
+        <div class="field"><label for="admin-email">Email</label><input id="admin-email" type="email" placeholder="admin@placement.local" required></div>
+        <div class="field"><label for="admin-password">Password</label><input id="admin-password" type="password" placeholder="Enter your password" required></div>
+        <button class="btn full" type="submit">Open admin console</button>
+        <p class="auth-foot">Need an administrator account? <a href="admin-register.html">Register here</a></p>
+        <p class="auth-foot"><a href="login.html">Login</a></p>
+      </form>
+    </main>
+
+    <script src="js/admin-portal.js"></script>
+  </body>
+</html>

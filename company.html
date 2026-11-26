@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Company Portal | Placement Management Cell</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-company-portal>
+  <header class="site-header"><div class="container nav-wrap">
+    <a class="brand" href="index.html"><span class="logo-mark">PC</span><span>Placement Cell<small>Company Portal</small></span></a>
+    <nav class="nav-links"><a href="placements.html">Public drives</a><a href="admin.html">Admin</a></nav>
+    <div class="nav-actions"><button class="btn small outline" data-company-logout type="button">Sign out</button></div>
+  </div></header>
+  <main>
+    <section class="page-hero"><div class="container"><p class="kicker">Company workspace</p><h1>Build your campus team.</h1><p>Create placement drives, review applicants, and move great candidates forward.</p></div></section>
+    <section class="section" data-company-auth>
+      <div class="container about-grid">
+        <form class="form-card" data-company-login><div class="section-header"><p>Approved partners</p><h2>Company login</h2></div><div class="field"><label for="company-login-email">Work email</label><input id="company-login-email" type="email" required></div><div class="field"><label for="company-login-password">Password</label><input id="company-login-password" type="password" required></div><button class="btn full" type="submit">Log in</button></form>
+        <form class="form-card" data-company-register><div class="section-header"><p>Join the network</p><h2>Register company</h2></div><div class="field"><label for="company-name">Company name</label><input id="company-name" required></div><div class="field"><label for="company-email">Work email</label><input id="company-email" type="email" required></div><div class="field"><label for="company-password">Password</label><input id="company-password" type="password" minlength="6" required></div><div class="field"><label for="company-phone">Phone</label><input id="company-phone" type="tel"></div><div class="field"><label for="company-website">Website</label><input id="company-website" type="url" placeholder="https://example.com"></div><button class="btn full" type="submit">Submit for approval</button></form>
+      </div>
+    </section>
+    <section class="section" data-company-dashboard hidden>
+      <div class="container">
+        <div class="section-header"><p data-company-name>Company</p><h2>Recruitment workspace</h2></div>
+        <div class="about-grid">
+          <form class="form-card" data-drive-form><div class="section-header"><p>New or existing drive</p><h2>Placement drive</h2></div><input type="hidden" id="drive-id"><div class="form-grid"><label><span>Company name</span><input id="drive-company" required></label><label><span>Job role</span><input id="drive-role" required></label><label><span>Salary / package</span><input id="drive-salary"></label><label><span>Location</span><input id="drive-location"></label><label><span>Eligibility</span><input id="drive-eligibility"></label><label><span>Required skills</span><input id="drive-skills"></label><label><span>Last date to apply</span><input id="drive-deadline" type="date"></label><label class="full-width"><span>Role description</span><textarea id="drive-description"></textarea></label></div><button class="btn full" type="submit">Save placement drive</button></form>
+          <div><div class="section-header"><p>Your openings</p><h2>Drives</h2></div><div class="drive-list" data-drive-list></div></div>
+        </div>
+        <div class="section-header" style="margin-top:60px"><p>Candidate pipeline</p><h2>Applicants</h2></div>
+        <div class="table-wrap"><table><thead><tr><th>Student</th><th>Role</th><th>Branch</th><th>Skills / resume</th><th>Status</th><th>Action</th></tr></thead><tbody data-company-applications></tbody></table></div>
+      </div>
+    </section>
+  </main>
+  <script src="js/company-portal.js"></script>
+</body>
+</html>

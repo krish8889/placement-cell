@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Login | Placement Management Cell</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html">
+          <span class="logo-mark">PC</span>
+          <span>
+            Placement Cell
+            <small>Pillai Clg of Engineering</small>
+          </span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="index.html">Back to home</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="auth-wrap">
+      <div class="auth-layout">
+        <form class="auth-card" data-login-form>
+        <div class="login-visual" aria-hidden="true">
+          <div class="avatar-ring">
+            <div class="avatar-icon">👨‍🎓</div>
+          </div>
+          <span class="status-badge">Active student</span>
+        </div>
+
+        <div class="auth-header">
+          <p class="kicker">Student portal</p>
+          <h1>Welcome back.</h1>
+          <p class="subtext">Sign in to explore the current TCS drive and manage your application.</p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@college.edu" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Enter your password" required>
+        </div>
+
+        <button class="btn full" type="submit">Login →</button>
+          <p class="auth-foot">New student? <a href="register.html">Create an account</a></p>
+          </form>
+
+        <aside class="portal-card" aria-labelledby="admin-portal-title">
+          <span class="portal-icon" aria-hidden="true">PC</span>
+          <p class="kicker">For placement team</p>
+          <h2 id="admin-portal-title">Admin portal</h2>
+          <p>Review company requests, manage placement drives, and accept student applications.</p>
+          <a class="btn full" href="admin-login.html">Admin login</a>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-bottom">
+        <span>© 2026 Pillai Clg of Engineering</span>
+        <span>Placement Management Cell</span>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Dashboard | Placement Management Cell</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-admin-portal>
+  <header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="logo-mark">PC</span><span>Placement Cell<small>Admin Console</small></span></a><nav class="nav-links"><a href="company.html">Company portal</a><a href="placements.html">Public drives</a></nav><div class="nav-actions"><button class="btn small outline" data-admin-logout type="button">Sign out</button></div></div></header>
+  <main>
+    <section class="page-hero"><div class="container"><p class="kicker">Placement cell control room</p><h1>Keep every drive moving.</h1><p>Approve partners, manage opportunities, and monitor placement outcomes.</p></div></section>
+    <section class="section" data-admin-dashboard><div class="container"><div class="section-header"><p>Placement overview</p><h2>Admin dashboard</h2></div><div class="stats" data-admin-stats></div><div class="section-header" style="margin-top:60px"><p>Partner review</p><h2>Company registrations</h2></div><div class="table-wrap"><table><thead><tr><th>Company</th><th>Email</th><th>Status</th><th>Action</th></tr></thead><tbody data-admin-companies></tbody></table></div><div class="section-header" style="margin-top:60px"><p>Opportunity catalogue</p><h2>Placement drives</h2></div><div class="table-wrap"><table><thead><tr><th>Company</th><th>Role</th><th>Package</th><th>Deadline</th><th>Status</th></tr></thead><tbody data-admin-drives></tbody></table></div><div class="section-header" style="margin-top:60px"><p>Student directory</p><h2>Registered students</h2></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Branch</th><th>Skills</th><th>Resume summary</th></tr></thead><tbody data-admin-students></tbody></table></div><div class="section-header" style="margin-top:60px"><p>Application control</p><h2>All applications</h2></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Company</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody data-admin-applications></tbody></table></div></div></section>
+  </main>
+  <script src="js/admin-portal.js"></script>
+</body>
+</html>
